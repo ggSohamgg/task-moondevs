@@ -1,12 +1,4 @@
----
-title: Idea machine
-emoji: 🎬
-colorFrom: pink
-colorTo: gray
-sdk: docker
-app_port: 7860
-pinned: false
----
+Live Link: https://nnsohamnn-task-moondevs.hf.space
 
 # Idea machine
 
@@ -50,8 +42,6 @@ The page uses the Linear style: near-black canvas, hairline borders, Inter type 
 4. Open http://localhost:8000
 
 Hosted on Hugging Face Spaces with Docker. The app runs on port 7860.
-
-Live app: https://nnsohamnn-task-moondevs.hf.space
 
 ## Settings
 
