@@ -3,8 +3,9 @@ title: Idea machine
 emoji: 🎬
 colorFrom: pink
 colorTo: gray
-sdk: docker
-app_port: 7860
+sdk: gradio
+app_file: app.py
+python_version: "3.10"
 pinned: false
 ---
 
@@ -49,7 +50,7 @@ The page uses the Linear style: near-black canvas, hairline borders, Inter type 
 
 4. Open http://localhost:8000
 
-Hosted on Render. The included `render.yaml` sets up the build and start commands. Add `NVIDIA_API_KEY` in the Render dashboard.
+Hosted on Hugging Face Spaces with the Gradio SDK. The app runs on port 7860.
 
 ## Settings
 
