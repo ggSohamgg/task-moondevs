@@ -51,6 +51,8 @@ The page uses the Linear style: near-black canvas, hairline borders, Inter type 
 
 Hosted on Hugging Face Spaces with Docker. The app runs on port 7860.
 
+Live app: https://nnsohamnn-task-moondevs.hf.space
+
 ## Settings
 
 | Name | Default | What it does |
