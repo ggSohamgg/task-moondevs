@@ -49,7 +49,7 @@ The page uses the Linear style: near-black canvas, hairline borders, Inter type 
 
 4. Open http://localhost:8000
 
-Hosted on Hugging Face Spaces. The `Dockerfile` starts the app on port 7860, and the YAML block at the top of this file is the Space settings.
+Hosted on Render. The included `render.yaml` sets up the build and start commands. Add `NVIDIA_API_KEY` in the Render dashboard.
 
 ## Settings
 
