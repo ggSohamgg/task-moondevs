@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea machine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void: #08090a;
+    --carbon: #0f1011;
+    --obsidian: #161718;
+    --graphite: #23252a;
+    --smoke: #383b3f;
+    --ash: #62666d;
+    --fog: #8a8f98;
+    --mist: #d0d6e0;
+    --paper: #ffffff;
+    --lime: #e4f222;
+    --hairline: inset 0 0 0 1px var(--graphite);
+    --font-ui: 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --max: 1200px;
+    --r: 12px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-font-smoothing: antialiased; }
+  body {
+    margin: 0;
+    background: var(--void);
+    color: var(--mist);
+    font-family: var(--font-ui);
+    font-size: 16px;
+    line-height: 1.5;
+    font-feature-settings: "cv01" on, "ss03" on, "zero" on;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- nav ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--void) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 0.5px solid var(--graphite);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 56px; }
+  .brand { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 510; letter-spacing: -0.011em; color: var(--paper); white-space: nowrap; flex: none; }
+  .brand svg { display: block; }
+  .id-chip {
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: -0.013em;
+    color: var(--fog); background: rgba(255,255,255,0.05);
+    border-radius: 4px; padding: 2px 7px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 22ch;
+  }
+
+  /* ---------- hero ---------- */
+  header.hero { padding: 88px 0 40px; }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: -0.013em;
+    color: var(--fog); display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px;
+  }
+  .dot { width: 6px; height: 6px; border-radius: 9999px; background: var(--lime); display: inline-block; }
+  h1 {
+    margin: 0 0 16px;
+    font-size: clamp(40px, 7vw, 64px);
+    line-height: 1;
+    letter-spacing: -0.022em;
+    font-weight: 510;
+    color: var(--paper);
+    max-width: 15ch;
+  }
+  .hero p { margin: 0; max-width: 52ch; color: var(--fog); font-size: 16px; }
+  .hero .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
+
+  /* ---------- form card ---------- */
+  .panel {
+    background: var(--carbon);
+    border-radius: var(--r);
+    box-shadow: var(--hairline);
+    padding: 24px;
+    margin-top: 8px;
+  }
+  form { display: grid; gap: 20px; }
+  .field label {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 12px; color: var(--fog); margin-bottom: 8px; letter-spacing: 0;
+  }
+  .field label span { font-family: var(--font-mono); font-size: 11px; color: var(--ash); }
+  input[type=text] {
+    width: 100%;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    padding: 12px 14px;
+    color: var(--mist);
+    font: inherit; font-size: 14px; letter-spacing: -0.010em;
+    transition: border-color .15s ease;
+  }
+  input[type=text]::placeholder { color: var(--ash); }
+  input[type=text]:focus { outline: none; border-color: var(--mist); }
+  .examples { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+  .examples-label { font-size: 12px; color: var(--ash); margin-right: 2px; }
+  .example {
+    font: inherit; font-size: 12px; color: var(--fog); cursor: pointer;
+    background: rgba(255,255,255,0.04); border: 1px solid transparent;
+    border-radius: 9999px; padding: 3px 11px;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .example:hover { color: var(--paper); border-color: var(--graphite); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between; }
+  .seg { display: inline-flex; padding: 3px; gap: 2px; background: rgba(255,255,255,0.02); border-radius: 6px; box-shadow: var(--hairline); }
+  .seg button {
+    font: inherit; font-size: 13px; cursor: pointer;
+    background: transparent; border: 0; border-radius: 4px;
+    padding: 6px 12px; color: var(--fog);
+  }
+  .seg button[aria-pressed=true] { background: var(--graphite); color: var(--paper); }
+  .seg-wrap { display: grid; gap: 8px; }
+  .seg-label { font-size: 12px; color: var(--fog); }
+  .cta {
+    font: inherit; font-size: 14px; font-weight: 510; letter-spacing: -0.011em;
+    background: var(--lime); color: var(--void);
+    border: 0; border-radius: 6px; padding: 10px 16px; cursor: pointer;
+    box-shadow: 0 5px 2px rgba(0,0,0,0.01), 0 3px 2px rgba(0,0,0,0.04), 0 1px 1px rgba(0,0,0,0.07);
+    transition: filter .15s ease;
+  }
+  .cta:hover { filter: brightness(1.08); }
+  .cta:disabled { opacity: .55; cursor: default; filter: none; }
+
+  /* ---------- results ---------- */
+  #out { display: grid; gap: 16px; padding: 24px 0 96px; }
+  .card {
+    background: var(--carbon);
+    border-radius: var(--r);
+    box-shadow: var(--hairline);
+    padding: 24px;
+  }
+  .card-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-bottom: 16px; padding-bottom: 12px; border-bottom: 0.5px solid var(--graphite);
+  }
+  .card-head h2 {
+    margin: 0; font-size: 12px; font-weight: 400; letter-spacing: 0.02em;
+    text-transform: uppercase; color: var(--fog);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card-head h2 .count { font-family: var(--font-mono); color: var(--ash); letter-spacing: -0.013em; text-transform: none; }
+  .ghost {
+    font: inherit; font-size: 13px; color: var(--mist); cursor: pointer;
+    background: transparent; border: 1px solid var(--graphite); border-radius: 6px;
+    padding: 5px 10px;
+  }
+  .ghost:hover { border-color: var(--smoke); color: var(--paper); }
+  ol.titles { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+  ol.titles li {
+    display: grid; grid-template-columns: 24px 1fr auto; align-items: start; gap: 4px;
+    padding: 8px; margin: 0 -8px; border-radius: 6px;
+    color: var(--mist); font-size: 16px; letter-spacing: -0.010em;
+  }
+  ol.titles li:hover { background: rgba(255,255,255,0.03); }
+  ol.titles li .n { font-family: var(--font-mono); font-size: 12px; color: var(--ash); padding-top: 3px; letter-spacing: -0.013em; }
+  ol.titles li .t { min-width: 0; overflow-wrap: anywhere; }
+  pre.body {
+    margin: 0; white-space: pre-wrap; font: inherit; font-size: 15px;
+    line-height: 1.6; letter-spacing: -0.011em; color: var(--mist);
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 13px; color: var(--mist);
+    background: rgba(255,255,255,0.05); border-radius: 9999px; padding: 4px 12px;
+  }
+  .tag.c1 { background: rgba(99,102,241,0.16); color: #c7c9fb; }
+  .tag.c2 { background: rgba(139,92,246,0.16); color: #d6c8fd; }
+  .skeleton { display: grid; gap: 10px; }
+  .sk { height: 14px; border-radius: 4px; background: rgba(255,255,255,0.05); animation: pulse 1.4s ease-in-out infinite; }
+  .sk:nth-child(2) { width: 82%; } .sk:nth-child(3) { width: 64%; } .sk:nth-child(4) { width: 74%; }
+  @keyframes pulse { 0%,100% { opacity: .5 } 50% { opacity: 1 } }
+  .error-card { box-shadow: inset 0 0 0 1px var(--graphite); }
+  .error-card .card-head h2 { color: #ffb3b3; }
+  .error-card p { margin: 0; color: var(--mist); font-size: 15px; }
+
+  footer { border-top: 0.5px solid var(--graphite); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding: 24px; font-size: 12px; color: var(--ash); flex-wrap: wrap; }
+  footer .mono { font-family: var(--font-mono); letter-spacing: -0.013em; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <rect x="0.75" y="0.75" width="14.5" height="14.5" rx="3.25" stroke="#ffffff" stroke-width="1.1"/>
+        <path d="M5.5 11V5l5 3-5 3z" fill="#e4f222"/>
+      </svg>
+      <span>idea machine</span>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span> title studio</div>
+    <h1>Ideas for your next video.</h1>
+    <p>Give a song or film topic. Get five YouTube titles, a ready description and hashtags. Copy each part with one click.</p>
+    <div class="meta">
+      <span class="id-chip">titles · 5</span>
+      <span class="id-chip">description · 1</span>
+      <span class="id-chip">hashtags · 10</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel">
+    <form id="form">
+      <div class="field">
+        <label for="topic">Topic <span>required</span></label>
+        <input id="topic" type="text" placeholder="Bohemian Rhapsody, or 90s sci-fi films" maxlength="200" required autocomplete="off">
+        <div class="examples" id="examples">
+          <span class="examples-label">Try</span>
+          <button class="example" type="button" data-topic="Bound 2 (Yeezus)" data-kind="song">Bound 2 · Yeezus</button>
+          <button class="example" type="button" data-topic="Dune: Part Three" data-kind="film">Dune: Part Three</button>
+          <button class="example" type="button" data-topic="Bohemian Rhapsody" data-kind="song">Bohemian Rhapsody</button>
+          <button class="example" type="button" data-topic="Blade Runner 2049" data-kind="film">Blade Runner 2049</button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="seg-wrap">
+          <span class="seg-label">Type</span>
+          <div class="seg" id="kinds" role="group" aria-label="Type">
+            <button type="button" data-kind="song" aria-pressed="true">Song</button>
+            <button type="button" data-kind="film" aria-pressed="false">Film</button>
+          </div>
+        </div>
+        <button class="cta" id="go" type="submit">Make ideas</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="out" aria-live="polite"></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Idea machine</span>
+    <span class="mono">/api/ideas</span>
+  </div>
+</footer>
+
+<script>
+const form = document.getElementById('form');
+const topic = document.getElementById('topic');
+const go = document.getElementById('go');
+const out = document.getElementById('out');
+let kind = 'song';
+
+function setKind(next) {
+  kind = next;
+  document.querySelectorAll('#kinds button').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.kind === next));
+  });
+}
+
+document.getElementById('kinds').addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-kind]');
+  if (btn) setKind(btn.dataset.kind);
+});
+
+document.getElementById('examples').addEventListener('click', (e) => {
+  const btn = e.target.closest('button.example');
+  if (!btn) return;
+  topic.value = btn.dataset.topic;
+  setKind(btn.dataset.kind);
+  topic.focus();
+});
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function head(label, count, value) {
+  const countHtml = count ? ` <span class="count">${count}</span>` : '';
+  const copy = value ? `<button class="ghost" type="button" data-copy="${esc(value)}">Copy</button>` : '';
+  return `<div class="card-head"><h2>${label}${countHtml}</h2>${copy}</div>`;
+}
+
+function render(data) {
+  out.innerHTML = `
+    <article class="card">
+      ${head('Titles', String(data.titles.length).padStart(2, '0'), data.titles.join('\\n'))}
+      <ol class="titles">
+        ${data.titles.map((t, i) => `<li><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="t">${esc(t)}</span></li>`).join('')}
+      </ol>
+    </article>
+    <article class="card">
+      ${head('Description', '', data.description)}
+      <pre class="body">${esc(data.description)}</pre>
+    </article>
+    <article class="card">
+      ${head('Hashtags', String(data.hashtags.length).padStart(2, '0'), data.hashtags.join(' '))}
+      <div class="tags">${data.hashtags.map((t, i) => `<span class="tag ${i % 7 === 3 ? 'c1' : i % 7 === 6 ? 'c2' : ''}">${esc(t)}</span>`).join('')}</div>
+    </article>`;
+}
+
+out.addEventListener('click', (e) => {
+  const btn = e.target.closest('button.ghost[data-copy]');
+  if (!btn) return;
+  navigator.clipboard.writeText(btn.dataset.copy).then(() => {
+    const old = btn.textContent;
+    btn.textContent = 'Copied';
+    setTimeout(() => { btn.textContent = old; }, 1200);
+  });
+});
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const value = topic.value.trim();
+  if (!value) return;
+  go.disabled = true;
+  const oldLabel = go.textContent;
+  go.textContent = 'Working…';
+  out.innerHTML = `<div class="card"><div class="card-head"><h2>Writing <span class="count">${esc(kind)}</span></h2></div>
+    <div class="skeleton"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>`;
+  try {
+    const res = await fetch('/api/ideas', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ topic: value, kind }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || 'Something went wrong.');
+    render(data);
+  } catch (err) {
+    out.innerHTML = `<div class="card error-card"><div class="card-head"><h2>No ideas</h2></div><p>${esc(err.message)}</p></div>`;
+  } finally {
+    go.disabled = false;
+    go.textContent = oldLabel;
+  }
+});
+</script>
+</body>
+</html>
