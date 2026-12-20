@@ -1,12 +1,10 @@
 ---
 title: Idea machine
 emoji: 🎬
-colorFrom: green
-colorTo: yellow
-sdk: gradio
-sdk_version: 6.34.0
-python_version: '3.12'
-app_file: app.py
+colorFrom: pink
+colorTo: gray
+sdk: docker
+app_port: 7860
 pinned: false
 ---
 
@@ -51,7 +49,7 @@ The page uses the Linear style: near-black canvas, hairline borders, Inter type 
 
 4. Open http://localhost:8000
 
-Hosted on Hugging Face Spaces with the Gradio SDK. The app runs on port 7860.
+Hosted on Hugging Face Spaces with Docker. The app runs on port 7860.
 
 ## Settings
 
