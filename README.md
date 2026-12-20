@@ -1,3 +1,13 @@
+---
+title: Idea machine
+emoji: 🎬
+colorFrom: pink
+colorTo: gray
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Idea machine
 
 A small web app. You give a song or film topic. It gives you five YouTube titles, a description and ten hashtags.
@@ -38,6 +48,8 @@ The page uses the Linear style: near-black canvas, hairline borders, Inter type 
    ```
 
 4. Open http://localhost:8000
+
+Hosted on Hugging Face Spaces. The `Dockerfile` starts the app on port 7860, and the YAML block at the top of this file is the Space settings.
 
 ## Settings
 
