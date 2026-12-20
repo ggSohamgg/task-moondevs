@@ -1,11 +1,12 @@
 ---
 title: Idea machine
 emoji: 🎬
-colorFrom: pink
-colorTo: gray
+colorFrom: green
+colorTo: yellow
 sdk: gradio
+sdk_version: 6.34.0
+python_version: '3.12'
 app_file: app.py
-python_version: "3.10"
 pinned: false
 ---
 
@@ -87,6 +88,7 @@ Reply:
 ```
 app/main.py            FastAPI app and the AI call
 app/static/index.html  the whole frontend
+app.py                 entry point for Hugging Face Spaces
 requirements.txt       Python packages
 .env.example           settings template
 ```
